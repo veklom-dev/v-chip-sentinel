@@ -1,0 +1,27 @@
+services:
+  sentinel-edge:
+    build: .
+    container_name: vchip-sentinel-edge
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8200:8200"
+    env_file:
+      - .env
+    environment:
+      - SENTINEL_DATA_DIR=/data
+    volumes:
+      - sentinel_data:/data
+
+  # Optional local LLM service for air-gapped inference (enable with: docker compose --profile llm up)
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+
+volumes:
+  sentinel_data:
+  ollama_models:

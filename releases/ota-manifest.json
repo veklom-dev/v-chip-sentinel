@@ -1,0 +1,19 @@
+{
+  "manifest": {
+    "product": "v-chip-sentinel",
+    "version": "1.0.0",
+    "channel": "stable",
+    "locked_port": 8200,
+    "built_at_utc": "2026-12-26T10:09:32.639433+00:00",
+    "files_packaged": 60,
+    "artifacts": [
+      {
+        "filename": "v-chip-sentinel-v1.0.0.zip",
+        "size_bytes": 230238,
+        "sha256": "6ce43dc0940b5d44a4ba2806b8141ed6a7c2986974f3fe8699eed927b711fb91"
+      }
+    ]
+  },
+  "signature_alg": "UNSIGNED_LOCAL_PREVIEW",
+  "signature_hex": ""
+}

@@ -1,0 +1,33 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "v-chip-sentinel-v1.0.0.zip",
+      "digest": {
+        "sha256": "6ce43dc0940b5d44a4ba2806b8141ed6a7c2986974f3fe8699eed927b711fb91"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://veklom.com/build/v-chip-sentinel/v1",
+      "externalParameters": {
+        "product": "v-chip-sentinel",
+        "version": "1.0.0",
+        "channel": "stable",
+        "lockedPort": 8200
+      },
+      "resolvedDependencies": []
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://veklom.com/builders/sentinel-packager/v1"
+      },
+      "metadata": {
+        "startedOn": "2026-12-26T10:09:32.639433+00:00",
+        "finishedOn": "2026-12-26T10:09:32.639433+00:00"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "proof": {
+    "suite": "v-chip-sentinel-math-proofs-v1",
+    "reproducible_command": "python scripts/verify_math_proofs.py",
+    "entropy_bounds": {
+      "all_zeros_bits_per_byte": 0.0,
+      "uniform_256_bits_per_byte": 8.0,
+      "exact_bounds_verified": true
+    },
+    "conformal_detection_benchmark": {
+      "benign_frames": 50,
+      "attack_frames": 50,
+      "true_positives": 50,
+      "false_positives": 0,
+      "true_negatives": 50,
+      "false_negatives": 0,
+      "tpr_pct": 100.0,
+      "fpr_pct": 0.0,
+      "conformal_alpha": 0.05,
+      "conformal_bound_before_attacks": 0.5222,
+      "conformal_bound_after_attacks": 0.5222,
+      "poisoning_resistant": true,
+      "latency_p50_us": 707.9,
+      "latency_p99_us": 5174.2
+    },
+    "ai_native_encoding_efficiency": {
+      "verbose_json_bytes": 655,
+      "compact_vector_bytes": 58,
+      "byte_reduction_pct": 91.15,
+      "compact_sample": "P=Modbus H=7.58 PK=6.00 PR=0.42 Z=+11.99 X2=80 C=0 R=0 O=1"
+    },
+    "permit_zero_to_one_invariants": {
+      "replay_attempts": 10,
+      "replays_blocked": 10,
+      "revoked_permit_blocked": true
+    },
+    "compute_token_bucket_backpressure": {
+      "small_requests_allowed": 5,
+      "oversized_bursts_blocked": 5
+    },
+    "elapsed_ms": 183.16
+  },
+  "receipt_sha256": "28646324994b17a80cb02cef9f57f6b4ae0ec3ccbc1dca7fa6952df59813f720"
+}

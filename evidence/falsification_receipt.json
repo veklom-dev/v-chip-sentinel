@@ -1,0 +1,34 @@
+{
+  "falsification": {
+    "suite": "v-chip-sentinel-falsification-v1",
+    "probes": [
+      {
+        "probe": "ieee754_float_drift_vs_farey",
+        "ieee754_failed_equality": true,
+        "farey_exact_equality": true,
+        "verdict": "HELD"
+      },
+      {
+        "probe": "constructive_exact_boundary_tie",
+        "low_conf_state": "UNKNOWN",
+        "high_conf_state": "DENY",
+        "verdict": "HELD"
+      },
+      {
+        "probe": "conformal_100x_high_entropy_poisoning_flood",
+        "bound_before": 0.8222,
+        "bound_after": 0.8222,
+        "verdict": "HELD"
+      },
+      {
+        "probe": "sumset_jittered_beacon_bin_splitting",
+        "bin_ms": 25,
+        "correlated": true,
+        "peak_density_pct": 57,
+        "verdict": "HELD",
+        "note": "Narrow fixed bins can split jittered beacons across boundaries; widen bin_ms (e.g. 50ms) for jittered C2."
+      }
+    ]
+  },
+  "receipt_sha256": "a1074af28a90a706b79b8f9adc7aa282f02ae79888bfc785332e7c4fde33e87d"
+}
