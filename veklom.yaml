@@ -1,0 +1,461 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-SNT-001"
+  name: "V-Chip Sentinel"
+  slug: "v-chip-sentinel"
+  division: "Edge Security & OT Containment"
+  category: "Edge Network Threat Detection & Containment Appliance"
+  summary: "Local-first edge network threat detection, weighted risk accumulation, and tamper-evident encrypted audit controller for high-integrity and OT/ICS environments."
+  description: >
+    V-Chip Sentinel ingests real PCAP captures, Suricata EVE JSON, and structured
+    HTTP telemetry on locked port 8200, computes exact Shannon entropy,
+    sliding-window entropy spikes, replay/signature-collision signals, and
+    weighted risk scores, routes low-confidence anomalies to a manual review
+    queue, and seals events in an append-only AES-256-GCM + SHA-256 hash-chained
+    audit vault. Containment defaults to safe SHADOW mode with opt-in webhook
+    and firewall drivers. Local LLM inference is optional via loopback Ollama or
+    llama.cpp with an explicit statistical fallback.
+  version: "1.0.0"
+  development_status: "IMPLEMENTED"
+  commercial_status: "PREVIEW"
+  canonical_url: "https://sentinel.veklom.com"
+  documentation_url: "https://github.com/veklom-dev/v-chip-sentinel#readme"
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+    - "SECURITY_TEAMS"
+  intended_use_cases:
+    - "Air-gapped or low-latency OT/ICS anomaly monitoring (PCAP, Suricata EVE, JSON ingest)"
+    - "Shadow-mode pilot evaluation with manual human triage before containment"
+    - "Tamper-evident encrypted local audit logging with optional on-chain head-hash anchoring"
+  excluded_use_cases:
+    - "Unattended physical safety relay replacement without certified hardware interlocks"
+    - "Claimed quantum-hardware execution (runs on classical hardware with standard/post-quantum software cryptography)"
+
+repository:
+  id: "VKLM-REPO-SNT-001"
+  name: "v-chip-sentinel"
+  url: "https://github.com/veklom-dev/v-chip-sentinel"
+  classification: "DISTRIBUTION"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+    architecture: "README.md#05-system-architecture"
+    limitations: "README.md#06-product-boundaries--limitations"
+    reproducibility: "README.md#09-reproducibility--evidence"
+    evidence_register: "evidence/math_proof_receipt.json"
+
+capabilities:
+  registry: null
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "Exact Shannon Entropy & Sliding-Window Spike Detection"
+      description: "Byte-level full-frame and sliding-window Shannon entropy, Pearson chi-squared uniformity, nonce-replay, and signature-collision detection."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-001"
+      supported_versions:
+        - "1.0.0"
+      supported_environments:
+        - "Windows 11 / Python 3.12+"
+        - "Linux / Docker"
+      falsification_condition: "Reproducible test input produces entropy outside [0, 8] bits/byte or misses injected replay/collision frames."
+      last_verified: "2026-12-26"
+    - id: "VKLM-CAP-002"
+      name: "Weighted Risk Accumulator & Manual Triage Queue"
+      description: "Time-decayed cumulative risk scoring that routes sub-threshold signals to a human review queue and defaults containment to SHADOW mode."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-001"
+      supported_versions:
+        - "1.0.0"
+      supported_environments:
+        - "Windows 11 / Python 3.12+"
+      falsification_condition: "Single low-confidence packet triggers active containment in SHADOW mode."
+      last_verified: "2026-12-26"
+    - id: "VKLM-CAP-003"
+      name: "AES-256-GCM + SHA-256 Hash-Chained Audit Vault"
+      description: "Server-side append-only SQLite + JSONL audit vault encrypted with AES-256-GCM and 600,000 PBKDF2-SHA256 iterations."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-001"
+      supported_versions:
+        - "1.0.0"
+      supported_environments:
+        - "Windows 11 / Python 3.12+"
+      falsification_condition: "Altering a stored record or breaking chain linkage passes vault integrity verification."
+      last_verified: "2026-12-26"
+    - id: "VKLM-CAP-004"
+      name: "Lean-Inspired Math Primitives (Farey, Constructive Margin, Sumset Timing)"
+      description: "Exact rational scoring, three-valued constructive margin triage, and overlapping-window sumset timing correlation."
+      status: "VERIFIED"
+      evidence_ids:
+        - "VKLM-EVD-002"
+        - "VKLM-EVD-003"
+      supported_versions:
+        - "1.0.0"
+      supported_environments:
+        - "Windows 11 / Python 3.12+"
+      falsification_condition: "IEEE-754 drift breaks exact rational comparison or jittered beacons evade overlapping windows."
+      last_verified: "2026-12-26"
+    - id: "VKLM-CAP-005"
+      name: "Optional On-Chain Head-Hash Anchoring (Base Sepolia Testnet)"
+      description: "Opt-in anchor mode disabled by default for air-gapped OT; supports OFFLINE_RECEIPT, VEKLOM_NEXUS, SOLANA_RPC, and EVM_BASE."
+      status: "IMPLEMENTED"
+      evidence_ids: []
+      supported_versions:
+        - "1.0.0"
+      supported_environments:
+        - "Base Sepolia testnet (chainId 84532)"
+      falsification_condition: "Anchor fails to preserve disabled-by-default air-gap posture or produces unverifiable receipt payloads."
+      last_verified: null
+    - id: "VKLM-CAP-006"
+      name: "Live Self-Serve Billing / Commercial Licensing Checkout"
+      description: "Offline HMAC license verification exists; automated Stripe checkout issuance is not yet wired."
+      status: "PLANNED"
+      evidence_ids: []
+      supported_versions: []
+      supported_environments: []
+      falsification_condition: "N/A - not yet implemented."
+      last_verified: null
+
+limitations:
+  registry: null
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "Public endpoint sentinel.veklom.com currently depends on the local host running port 8200 behind Cloudflare Tunnel."
+      impact: "Returns HTTP 502 when the host process is stopped or sleeping."
+      mitigation: "Deploy to an always-on host, VPS, or container with a restart policy."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+    - id: "VKLM-LIM-002"
+      description: "Local LLM mode defaults to statistical:deterministic-v1 unless a loopback Ollama/llama.cpp endpoint is configured."
+      impact: "No generative LLM reasoning runs by default."
+      mitigation: "Configure LOCAL_LLM_ENDPOINT on loopback when running a local quantized model."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+    - id: "VKLM-LIM-003"
+      description: "Independent third-party security audit and IEC 62443 / NERC CIP certifications have not been completed."
+      impact: "Should be evaluated as a preview/pilot system, not certified critical-infrastructure protection."
+      mitigation: "Run in SHADOW mode behind existing controls during pilot evaluation."
+      status: "OPEN"
+      last_reviewed: "2026-12-28"
+
+architecture:
+  public_documentation: "README.md#05-system-architecture"
+  components:
+    - "backend/server.py (FastAPI + WebSocket control plane on :8200)"
+    - "backend/detector.py (entropy, replay, collision, conformal scoring)"
+    - "backend/math_primitives.py (FareyRational, constructive margin, sumset correlation)"
+    - "backend/vault.py (AES-256-GCM + SHA-256 append-only ledger)"
+    - "backend/containment.py (SHADOW / WEBHOOK / opt-in FIREWALL drivers)"
+    - "backend/chain_anchor.py (opt-in air-gap-safe anchor adapter)"
+    - "src/ (React 19 + TypeScript operator console, en-CA / fr-CA)"
+  interfaces:
+    public:
+      - "GET /"
+      - "GET /api/v1/health"
+    authenticated:
+      - "POST /api/v1/ingest"
+      - "POST /api/v1/vault/anchor"
+      - "WS /ws/telemetry"
+    restricted:
+      - "Active containment driver execution (token/RBAC gated)"
+  trust_boundaries:
+    documented: true
+    reference: "README.md#05-system-architecture"
+  external_dependencies:
+    - "Python 3.12+ / FastAPI / cryptography / psutil"
+    - "Node.js / React 19 / Vite"
+    - "Optional loopback Ollama / llama.cpp"
+  deployment:
+    supported_operating_systems:
+      - "Windows 11"
+      - "Linux"
+    supported_architectures:
+      - "x86_64"
+    container_required: false
+    minimum_memory_gb: 2
+    minimum_storage_gb: 1
+
+distribution:
+  availability: "PREVIEW"
+  official_download_url: "https://github.com/veklom-dev/v-chip-sentinel/releases"
+  release_page: "https://github.com/veklom-dev/v-chip-sentinel/releases/tag/v1.0.0"
+  installation_guide: "README.md#08-installation--downloads"
+  quick_start_verified: true
+  supported_package_formats:
+    - "zip"
+    - "docker"
+  integrity:
+    sha256_available: true
+    signed_artifacts: false
+    provenance_available: true
+    sbom_available: false
+
+verification:
+  overall_status: "DEVELOPER_VERIFIED"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+    instructions: "README.md#09-reproducibility--evidence"
+  evidence_registry: "evidence/math_proof_receipt.json"
+  evidence:
+    - id: "VKLM-EVD-001"
+      claim_id: "VKLM-CAP-001"
+      status: "PASS"
+      evidence_type: "TEST_REPORT"
+      artifact_url: "backend/tests/test_backend.py"
+      artifact_sha256: null
+      source_commit: null
+      environment_reference: "Windows 11 / Python 3.12 (14/14 pytest passed)"
+      test_date: "2026-12-26"
+      independent_verification: false
+    - id: "VKLM-EVD-002"
+      claim_id: "VKLM-CAP-004"
+      status: "PASS"
+      evidence_type: "REPRODUCIBLE_RECEIPT"
+      artifact_url: "evidence/math_proof_receipt.json"
+      artifact_sha256: "28646324994b17a80cb02cef9f57f6b4ae0ec3ccbc1dca7fa6952df59813f720"
+      source_commit: null
+      environment_reference: "scripts/verify_math_proofs.py (TP=50/FP=0)"
+      test_date: "2026-12-26"
+      independent_verification: false
+    - id: "VKLM-EVD-003"
+      claim_id: "VKLM-CAP-004"
+      status: "PASS"
+      evidence_type: "FALSIFICATION_RECEIPT"
+      artifact_url: "evidence/falsification_receipt.json"
+      artifact_sha256: "a1074af28a90a706b79b8f9adc7aa282f02ae79888bfc785332e7c4fde33e87d"
+      source_commit: null
+      environment_reference: "scripts/falsify_primitives.py (4/4 HELD)"
+      test_date: "2026-12-26"
+      independent_verification: false
+  ci:
+    provider: "GitHub Actions"
+    workflow_reference: null
+    last_successful_run: null
+
+security:
+  policy: "SECURITY.md"
+  threat_model: null
+  vulnerability_reporting:
+    method: "PRIVATE_DISCLOSURE"
+    contact_url: "https://veklom.com"
+  controls:
+    authentication_documented: true
+    authorization_documented: true
+    audit_logging_documented: true
+    dependency_review_enabled: false
+    secret_scanning_enabled: false
+  certifications:
+    claimed: []
+
+privacy:
+  policy_url: null
+  personal_data_processed: false
+  data_residency_claimed: true
+  storage_regions:
+    - "local-on-prem"
+  retention_policy_documented: false
+  deletion_policy_documented: false
+  regulatory_references:
+    - framework: "PIPEDA"
+      status: "DESIGN_CONSIDERATION"
+    - framework: "Quebec Law 25"
+      status: "DESIGN_CONSIDERATION"
+  compliance_certification_claimed: false
+
+intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+    confidential_record_reference: null
+  patents:
+    status: "NOT_DECLARED"
+    public_references: []
+  trademarks:
+    registration_claimed: false
+    public_references: []
+  third_party_rights:
+    reviewed: false
+    notices_file: null
+  disclosure:
+    public_summary_allowed: true
+    confidential_material_included: false
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: null
+  license_file: null
+  open_source: false
+  commercial_license_available: true
+  commercial_contact_url: "https://veklom.com"
+  third_party_notices: null
+  rights_granted_by_manifest: false
+
+commercial:
+  availability: "PREVIEW"
+  intended_markets:
+    - "Industrial OT / ICS Security"
+    - "Air-Gapped & Low-Latency Edge Networks"
+  commercial_use_cases:
+    - "Shadow-mode anomaly detection pilots"
+    - "Tamper-evident forensic audit logging"
+  evaluation_program:
+    available: true
+    application_url: "https://veklom.com"
+  partnerships:
+    inquiries_accepted: true
+    contact_url: "https://veklom.com"
+  procurement:
+    documentation_available: false
+    contact_url: "https://veklom.com"
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    public_catalog_url: null
+    authorized_api_url: "https://sentinel.veklom.com/api/v1/health"
+    authentication_required: true
+    execution_authority_granted: false
+
+discovery:
+  canonical_name: "VEKLOM V-Chip Sentinel"
+  canonical_description: >
+    Local-first edge network threat detection, weighted risk accumulation, and
+    AES-256-GCM hash-chained audit controller with safe SHADOW-mode containment
+    defaults and optional loopback LLM inference.
+  keywords:
+    - "edge security"
+    - "OT security"
+    - "Shannon entropy"
+    - "AES-256-GCM audit vault"
+    - "shadow mode containment"
+  technical_categories:
+    - "Cybersecurity"
+    - "Operational Technology"
+    - "Network Telemetry"
+  authoritative_sources:
+    - "https://veklom.com"
+    - "https://sentinel.veklom.com"
+    - "https://github.com/veklom-dev/v-chip-sentinel"
+  structured_data:
+    schema_org_type: "SoftwareApplication"
+    published: false
+    url: null
+  ai_discovery:
+    public_metadata_available: true
+    automated_retrieval_permitted: true
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+  indexing:
+    search_console_verified: false
+    canonical_page_indexed: null
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  repository_owner: "veklom-dev"
+  technical_maintainer: "veklom-dev"
+  release_authority: "Veklom Inc."
+  required_documents:
+    - "README.md"
+    - "veklom.yaml"
+  automated_checks:
+    schema_validation: true
+    documentation_validation: false
+    link_validation: false
+    evidence_validation: true
+    license_validation: false
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+roadmap:
+  public_document: null
+  released:
+    - "v1.0.0 sealed zip, SHA256SUMS.txt, math proof & falsification receipts"
+  in_progress:
+    - "Always-on deployment for sentinel.veklom.com"
+    - "GitHub publishing under veklom-dev"
+  planned:
+    - "Stripe checkout to signed license key issuance"
+    - "Independent third-party security review"
+  commitments_guaranteed: false
+
+support:
+  documentation: "README.md"
+  support_policy: null
+  issue_tracker: "https://github.com/veklom-dev/v-chip-sentinel/issues"
+  public_contact_url: "https://veklom.com"
+
+contributions:
+  policy: null
+  accepting_contributions: false
+  contributor_ip_terms_reviewed: false
+
+legal:
+  incorporation_disclaimer: >
+    Federal incorporation under the Canada Business Corporations Act does not
+    constitute Government of Canada endorsement, regulatory certification,
+    patent protection, trademark registration, automatic intellectual property
+    assignment, or a guarantee of technical or commercial performance.
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: null
+    notice: "Copyright © 2026 Veklom Inc. Ownership review pending."
+  applicable_license: null
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  generated_at: "2026-12-28T14:10:00-05:00"
+  updated_at: "2026-12-28T14:10:00-05:00"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: true
+    links_passed: false
+    claims_passed: true
+    ip_review_passed: false
+    security_review_passed: false
