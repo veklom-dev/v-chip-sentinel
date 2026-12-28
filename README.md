@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/veklom-logo.svg" alt="VEKLOM" width="240">
+
 # V-Chip Sentinel
 
 ### Local-first edge network threat detection, weighted risk accumulation, and AES-256-GCM hash-chained audit controller

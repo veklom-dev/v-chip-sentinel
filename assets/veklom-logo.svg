@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100" role="img" aria-label="VEKLOM">
+  <g transform="translate(18,8)">
+    <!-- Outer hexagon -->
+    <polygon points="42,2 78,22 78,62 42,82 6,62 6,22" fill="none" stroke="#0B3B5B" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Inner cyan brackets -->
+    <polyline points="22,22 14,27 14,57 22,62" fill="none" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="62,22 70,27 70,57 62,62" fill="none" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Bold V -->
+    <polygon points="24,24 35,24 42,50 49,24 60,24 46,66 38,66" fill="#0B3B5B"/>
+  </g>
+  <text x="118" y="54" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="3.5" fill="#0B3B5B">VEKLOM</text>
+  <text x="119" y="74" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="2" fill="#475569">INTELLIGENCE. ENGINEERED. VERIFIED.</text>
+</svg>
