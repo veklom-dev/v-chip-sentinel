@@ -1,54 +1,208 @@
-# V-Chip Sentinel — Air-Gapped Edge Network Threat Detection & Containment Appliance
+<div align="center">
 
-V-Chip Sentinel is an on-premises / air-gapped edge security controller designed for high-integrity industrial/OT networks (ModbusTCP, DNP3, OPC-UA, V-Link, gRPC) and isolated control planes.
+# V-Chip Sentinel
 
-## Architecture
+### Local-first edge network threat detection, weighted risk accumulation, and AES-256-GCM hash-chained audit controller
 
-- **Unified Detection Engine (`backend/detector.py`):** Exact full-frame & sliding-window Shannon entropy $H(X)$, Pearson $\chi^2$ uniformity, per-protocol EWMA baselines, bounded nonce-replay tracking, signature-to-payload SHA-256 collision detection, and decaying cumulative risk scoring with low-confidence analyst hold.
-- **Local Loopback LLM Client (`backend/llm_client.py`):** Connects to local Ollama / `llama.cpp` endpoints (`127.0.0.1`, `localhost`, `::1` enforced) with an honest deterministic statistical fallback when no local LLM daemon is running.
-- **Process-Safe Containment (`backend/containment.py`):** Pluggable `SHADOW` (default passive pilot mode), `WEBHOOK` (HMAC-SHA256 signed SOAR/PLC gateway), and `FIREWALL` (`nftables` / Windows Firewall) drivers.
-- **Append-Only Encrypted Audit Vault (`backend/vault.py`):** SQLite + JSONL mirror sealed with `AES-256-GCM` (600,000 PBKDF2-HMAC-SHA256 iterations, per-vault random salt) and full `SHA-256` hash chaining.
-- **Real Telemetry Ingestion (`backend/ingest.py`):** Live HTTP JSON (`POST /api/v1/ingest`), Suricata EVE JSON (`POST /api/v1/ingest/suricata`), and classic `.pcap` capture upload (`POST /api/v1/ingest/pcap`).
-- **RBAC Operator Console (`src/`):** React 19 + TypeScript live WebSocket console with `VIEWER`, `ANALYST`, and `OPERATOR` token roles.
+**A VEKLOM Technology Product**
 
-## Quick Start (Hardened Shadow-Safe Mode)
+[Website](https://veklom.com/) | [Documentation](#05-system-architecture) | [Releases](https://github.com/veklom-dev/v-chip-sentinel/releases) | [Security](#10-security--privacy) | [Manifest](./veklom.yaml)
 
-1. Generate a cryptographically random `.env` (vault key + `VIEWER` / `ANALYST` / `OPERATOR` RBAC tokens, `SHADOW` mode):
-   ```powershell
-   # Windows PowerShell
-   .\scripts\bootstrap.ps1
+</div>
 
-   # Linux / macOS
-   ./scripts/bootstrap.sh
-   ```
+---
 
-2. Start the FastAPI edge appliance (automatically loads `.env` and serves the built UI on locked port **8200**):
-   ```powershell
-   .\.venv\Scripts\uvicorn.exe backend.server:create_app --factory --host 127.0.0.1 --port 8200
-   ```
+# 01. Corporate & Product Identity
 
-3. *(Optional for frontend hot-reload dev on port 8201)* Run the Vite dev server:
-   ```powershell
-   npm run dev
-   ```
+| Field | Value |
+|---|---|
+| Legal Entity | Veklom Inc. |
+| Jurisdiction | Canada |
+| Corporate Statute | Canada Business Corporations Act (CBCA) |
+| Product | V-Chip Sentinel |
+| Product ID | `VKLM-SNT-001` |
+| Division | Edge Security & OT Containment |
+| Repository Type | Source & Distribution |
+| Product Version | `1.0.0` |
+| Documentation Version | `1.0.0-draft` (VGS-004) |
+| Development Status | `IMPLEMENTED` |
+| Verification Status | `DEVELOPER_VERIFIED` (independent verification `PENDING`) |
+| Ownership Status | `PENDING_VERIFICATION` |
+| License | `PENDING_REVIEW` (commercial licensing via veklom.com) |
+| Maintainer | `veklom-dev` |
+| Last Reviewed | `2026-12-28` |
 
-## Docker Appliance Deployment
+Corporate identity verification:
+- Legal name: Veklom Inc.
+- Incorporation number: Not disclosed / verification pending
+- Corporate record reference: Internal registry (`PENDING`)
+- Verification date: `PENDING`
+
+Corporate identity does not establish ownership of every asset contained in this repository.
+
+---
+
+# 02. Executive Overview
+
+## What is V-Chip Sentinel?
+
+V-Chip Sentinel is a local-first edge network threat-detection and tamper-evident audit controller built for high-integrity and air-gapped operational technology (OT/ICS) environments. It ingests real PCAP captures, Suricata EVE JSON, and structured HTTP telemetry on locked port `8200`, computes exact byte-level Shannon entropy, sliding-window entropy spikes, replay/signature-collision signals, and weighted cumulative risk scores, routes sub-threshold anomalies to a human manual review queue, and seals events inside an append-only AES-256-GCM + SHA-256 hash-chained audit vault. Containment defaults to safe `SHADOW` mode with opt-in webhook and firewall drivers. Optional local LLM inference connects to loopback Ollama or `llama.cpp`, with an explicit `statistical:deterministic-v1` fallback.
+
+## Who is it for?
+- Industrial OT/ICS and air-gapped security teams evaluating sub-millisecond local telemetry.
+- Security engineers who want entropy, replay, and hash-chained forensics without cloud data egress.
+- Enterprise evaluators running safe `SHADOW`-mode pilots with human-in-the-loop triage.
+
+## Who is it not for?
+- Unattended physical safety-relay replacement without certified hardware interlocks.
+- Anyone seeking a physical quantum chip (V-Chip Sentinel runs on classical hardware with software cryptography).
+
+---
+
+# 03. Problem, Solution & Differentiation
+
+| Capability | VEKLOM Approach | Evidence |
+|---|---|---|
+| Obfuscated Payload Detection | Exact byte-level Shannon entropy, sliding-window spikes, Pearson χ², replay & collision checks | `VKLM-EVD-001` |
+| False-Alarm Suppression | Time-decayed Weighted Risk Accumulator + Manual Review Queue; `SHADOW` mode by default | `VKLM-EVD-001` |
+| Tamper-Evident Forensics | Server-side SQLite + JSONL vault encrypted with AES-256-GCM (600,000 PBKDF2-SHA256 iterations) & SHA-256 chain | `VKLM-EVD-001` |
+| Lean-Inspired Math Primitives | `FareyRational`, three-valued constructive margin triage, and overlapping-window sumset timing correlation | `VKLM-EVD-002`, `VKLM-EVD-003` |
+
+No competitive superiority is implied without documented comparative testing.
+
+---
+
+# 04. Capabilities & Maturity
+
+| ID | Capability | Status | Evidence |
+|---|---|---|---|
+| `VKLM-CAP-001` | Exact Shannon Entropy & Sliding-Window Spike Detection | `VERIFIED` | [`backend/tests/test_backend.py`](./backend/tests/test_backend.py) |
+| `VKLM-CAP-002` | Weighted Risk Accumulator & Manual Triage Queue | `VERIFIED` | [`backend/tests/test_backend.py`](./backend/tests/test_backend.py) |
+| `VKLM-CAP-003` | AES-256-GCM + SHA-256 Hash-Chained Audit Vault | `VERIFIED` | [`backend/tests/test_backend.py`](./backend/tests/test_backend.py) |
+| `VKLM-CAP-004` | Lean-Inspired Math Primitives (Farey, Constructive Margin, Sumset Timing) | `VERIFIED` | [`evidence/math_proof_receipt.json`](./evidence/math_proof_receipt.json), [`evidence/falsification_receipt.json`](./evidence/falsification_receipt.json) |
+| `VKLM-CAP-005` | Optional On-Chain Head-Hash Anchoring (Base Sepolia testnet `84532`) | `IMPLEMENTED` | Disabled by default for air-gapped OT |
+| `VKLM-CAP-006` | Automated Stripe Checkout to Signed License Issuance | `PLANNED` | N/A |
+
+A `VERIFIED` designation reflects developer-reported reproducible evidence within the specified test scope, not independent certification or production readiness.
+
+---
+
+# 05. System Architecture
+
+| Component | Responsibility | Interface |
+|---|---|---|
+| `backend/server.py` | FastAPI + WebSocket control plane | Locked port `:8200` |
+| `backend/detector.py` | Shannon entropy, replay, collision, conformal scoring | Internal Python module |
+| `backend/math_primitives.py` | `FareyRational`, constructive margin, sumset timing correlation | Internal Python module |
+| `backend/vault.py` | AES-256-GCM + SHA-256 append-only SQLite & JSONL vault | Server-side only |
+| `backend/containment.py` | `SHADOW` (default), HMAC `WEBHOOK`, opt-in `FIREWALL` drivers | Token / RBAC gated |
+| `backend/chain_anchor.py` | Opt-in air-gap-safe anchor (`OFFLINE_RECEIPT` / `EVM_BASE` / `SOLANA_RPC` / `VEKLOM_NEXUS`) | `POST /api/v1/vault/anchor` |
+| `src/` | React 19 + TypeScript operator console (`en-CA` / `fr-CA`) | Served from `dist/` on `:8200` |
+
+## Trust Boundaries
+- **Public:** `GET /`, `GET /api/v1/health`
+- **Authenticated:** `POST /api/v1/ingest`, `POST /api/v1/vault/anchor`, `WS /ws/telemetry`
+- **Restricted:** Active containment drivers (token/RBAC gated; disabled in `SHADOW` mode)
+
+---
+
+# 06. Product Boundaries & Limitations
+
+| ID | Limitation | Impact | Mitigation |
+|---|---|---|---|
+| `VKLM-LIM-001` | `sentinel.veklom.com` currently depends on a local host running `:8200` | Returns HTTP `502` when host process stops or sleeps | Deploy to an always-on host, VPS, or container with restart policy |
+| `VKLM-LIM-002` | Local LLM defaults to `statistical:deterministic-v1` | No generative LLM reasoning by default | Point `LOCAL_LLM_ENDPOINT` to loopback Ollama / `llama.cpp` |
+| `VKLM-LIM-003` | No independent third-party audit or IEC 62443 / NERC CIP certification | Preview/pilot status only | Run in `SHADOW` mode behind existing controls |
+
+---
+
+# 07. System Requirements
+
+| Requirement | Specification |
+|---|---|
+| Operating System | Windows 11 x64 or Linux x86_64 |
+| Runtime | Python 3.12+, Node.js 20+ (for UI build) |
+| Memory | 2 GB minimum |
+| Storage | 1 GB minimum |
+| Network | Loopback / air-gapped capable; port `8200` |
+
+---
+
+# 08. Installation & Downloads
 
 ```bash
-cp .env.example .env
-# Edit .env with strong SENTINEL_VAULT_PASSPHRASE and RBAC tokens
-docker compose up -d --build
+# Start backend + built operator console on locked port 8200
+python -m backend.server
+
+# Verify health
+curl http://127.0.0.1:8200/api/v1/health
 ```
 
-Open `http://127.0.0.1:8200` (single-container mode serves both API/WebSocket and built UI; locked clear of `:8000–8099` and `:8100`).
+---
 
-## Running Tests
+# 09. Reproducibility & Evidence
 
-```powershell
-# Backend unit + integration + RBAC + PCAP + vault tamper tests
-.\.venv\Scripts\python.exe -m pytest backend\tests\test_backend.py -v
+```bash
+# Backend test suite (14/14 passing on Windows 11 / Python 3.12)
+pytest backend/tests/test_backend.py
 
-# Frontend TypeScript check & production bundle
-npm run lint
-npm run build
+# Math proof & falsification receipts
+python scripts/verify_math_proofs.py
+python scripts/falsify_primitives.py
+
+# VGS-004 manifest compliance gate
+python scripts/validate_vgs004.py
 ```
+
+| Evidence ID | Claim | Artifact | SHA-256 | Status |
+|---|---|---|---|---|
+| `VKLM-EVD-001` | Core entropy, risk accumulator, RBAC, vault integrity (14/14 pytest) | `backend/tests/test_backend.py` | — | `PASS` (developer-reported) |
+| `VKLM-EVD-002` | Math proofs (`TP=50/FP=0`, 91.15% compact reduction, 10/10 replays blocked) | `evidence/math_proof_receipt.json` | `28646324994b17a80cb02cef9f57f6b4ae0ec3ccbc1dca7fa6952df59813f720` | `PASS` (developer-reported) |
+| `VKLM-EVD-003` | Adversarial falsification (`4/4 HELD`) | `evidence/falsification_receipt.json` | `a1074af28a90a706b79b8f9adc7aa282f02ae79888bfc785332e7c4fde33e87d` | `PASS` (developer-reported) |
+
+Independent third-party verification status: **PENDING**.
+
+---
+
+# 10. Security & Privacy
+- Air-gap-safe by default; on-chain anchoring is disabled unless explicitly enabled.
+- Vault uses AES-256-GCM with per-vault random salt and 600,000 PBKDF2-SHA256 iterations.
+- References to PIPEDA or Quebec Law 25 reflect design considerations, not proof of compliance.
+
+---
+
+# 11. Intellectual Property & Licensing
+Veklom Inc. identifies this repository as part of its technology portfolio. This designation does not independently establish legal ownership of every included asset. No patent protection or trademark registration is implied unless explicitly documented. Commercial licensing inquiries: [veklom.com](https://veklom.com/).
+
+---
+
+# 14. Machine & AI Discovery
+- Manifest: [`veklom.yaml`](./veklom.yaml)
+- Compliance Gate: [`scripts/validate_vgs004.py`](./scripts/validate_vgs004.py) · [`.github/workflows/vgs004.yml`](./.github/workflows/vgs004.yml)
+- Discovery does not grant execution authority, access to private source code, or commercial licensing rights.
+
+---
+
+# 17. Roadmap
+- **Released:** `v1.0.0` sealed zip, `SHA256SUMS.txt`, math proof & falsification receipts, VGS-004 manifest & CI gate.
+- **In Progress:** Always-on hosting for `sentinel.veklom.com` and full GitHub publication under `veklom-dev`.
+- **Planned:** Stripe checkout to signed license issuance; independent third-party security review.
+
+---
+
+# 19. Federal Incorporation Disclaimer & Legal Notices
+
+Veklom Inc. is identified as a Canadian corporation incorporated under the Canada Business Corporations Act. Federal incorporation does not constitute Government of Canada endorsement, regulatory certification, approval of software or security claims, patent protection, trademark registration, automatic transfer of intellectual property, or a guarantee of commercial or technical performance.
+
+Copyright © 2026 Veklom Inc. Ownership review pending.
+
+---
+
+<div align="center">
+
+**VEKLOM**  
+*Where Cloud Meets Its Private Side.*  
+Canadian Technology · Governed Execution · Sovereign Infrastructure  
+[https://veklom.com](https://veklom.com) · Standard: VGS-004 v1.0.0-draft · Last Reviewed: 2026-12-28
+
+</div>
