@@ -6,11 +6,11 @@
 
 schema:
   id: "VGS-004"
-  version: "1.0.0-draft"
+  version: "1.0.0"
   manifest_type: "corporate-product"
   visibility: "public"
-  validation_status: "PENDING"
-  last_reviewed: "2026-12-28"
+  validation_status: "CONDITIONAL_PASS"
+  last_reviewed: "2026-12-29"
 
 organization:
   legal_name: "Veklom Inc."
@@ -63,7 +63,7 @@ product:
     - "Claimed quantum-hardware execution (runs on classical hardware with standard/post-quantum software cryptography)"
 
 repository:
-  id: "VKLM-REPO-SNT-001"
+  id: "VKLM-REPO-005"
   name: "v-chip-sentinel"
   url: "https://github.com/veklom-dev/v-chip-sentinel"
   classification: "DISTRIBUTION"
@@ -85,7 +85,7 @@ capabilities:
     - id: "VKLM-CAP-001"
       name: "Exact Shannon Entropy & Sliding-Window Spike Detection"
       description: "Byte-level full-frame and sliding-window Shannon entropy, Pearson chi-squared uniformity, nonce-replay, and signature-collision detection."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-001"
       supported_versions:
@@ -94,11 +94,11 @@ capabilities:
         - "Windows 11 / Python 3.12+"
         - "Linux / Docker"
       falsification_condition: "Reproducible test input produces entropy outside [0, 8] bits/byte or misses injected replay/collision frames."
-      last_verified: "2026-12-26"
+      last_verified: "2026-12-29"
     - id: "VKLM-CAP-002"
       name: "Weighted Risk Accumulator & Manual Triage Queue"
       description: "Time-decayed cumulative risk scoring that routes sub-threshold signals to a human review queue and defaults containment to SHADOW mode."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-001"
       supported_versions:
@@ -106,11 +106,11 @@ capabilities:
       supported_environments:
         - "Windows 11 / Python 3.12+"
       falsification_condition: "Single low-confidence packet triggers active containment in SHADOW mode."
-      last_verified: "2026-12-26"
+      last_verified: "2026-12-29"
     - id: "VKLM-CAP-003"
       name: "AES-256-GCM + SHA-256 Hash-Chained Audit Vault"
       description: "Server-side append-only SQLite + JSONL audit vault encrypted with AES-256-GCM and 600,000 PBKDF2-SHA256 iterations."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-001"
       supported_versions:
@@ -118,11 +118,11 @@ capabilities:
       supported_environments:
         - "Windows 11 / Python 3.12+"
       falsification_condition: "Altering a stored record or breaking chain linkage passes vault integrity verification."
-      last_verified: "2026-12-26"
+      last_verified: "2026-12-29"
     - id: "VKLM-CAP-004"
       name: "Lean-Inspired Math Primitives (Farey, Constructive Margin, Sumset Timing)"
       description: "Exact rational scoring, three-valued constructive margin triage, and overlapping-window sumset timing correlation."
-      status: "VERIFIED"
+      status: "IMPLEMENTED"
       evidence_ids:
         - "VKLM-EVD-002"
         - "VKLM-EVD-003"
@@ -228,7 +228,7 @@ distribution:
     sbom_available: false
 
 verification:
-  overall_status: "DEVELOPER_VERIFIED"
+  overall_status: "VERIFIED_LOCAL"
   reproducibility:
     documented: true
     independently_reproduced: false
@@ -237,17 +237,17 @@ verification:
   evidence:
     - id: "VKLM-EVD-001"
       claim_id: "VKLM-CAP-001"
-      status: "PASS"
+      status: "VERIFIED_LOCAL"
       evidence_type: "TEST_REPORT"
       artifact_url: "backend/tests/test_backend.py"
       artifact_sha256: null
-      source_commit: null
+      source_commit: "51d9d0235e4b63b2fc9bbbfc41a5da9dac8efd61"
       environment_reference: "Windows 11 / Python 3.12 (14/14 pytest passed)"
-      test_date: "2026-12-26"
+      test_date: "2026-12-29"
       independent_verification: false
     - id: "VKLM-EVD-002"
       claim_id: "VKLM-CAP-004"
-      status: "PASS"
+      status: "DEVELOPER_REPORTED"
       evidence_type: "REPRODUCIBLE_RECEIPT"
       artifact_url: "evidence/math_proof_receipt.json"
       artifact_sha256: "28646324994b17a80cb02cef9f57f6b4ae0ec3ccbc1dca7fa6952df59813f720"
@@ -257,7 +257,7 @@ verification:
       independent_verification: false
     - id: "VKLM-EVD-003"
       claim_id: "VKLM-CAP-004"
-      status: "PASS"
+      status: "DEVELOPER_REPORTED"
       evidence_type: "FALSIFICATION_RECEIPT"
       artifact_url: "evidence/falsification_receipt.json"
       artifact_sha256: "a1074af28a90a706b79b8f9adc7aa282f02ae79888bfc785332e7c4fde33e87d"
@@ -448,9 +448,9 @@ legal:
   disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
 
 manifest:
-  version: "1.0.0-draft"
+  version: "1.0.0"
   generated_at: "2026-12-28T14:10:00-05:00"
-  updated_at: "2026-12-28T14:10:00-05:00"
+  updated_at: "2026-12-29T13:45:00Z"
   source_of_truth: "CORPORATE_REGISTRY"
   approved_for_publication: false
   validation:
@@ -459,3 +459,63 @@ manifest:
     claims_passed: true
     ip_review_passed: false
     security_review_passed: false
+
+extensions:
+  VGS-004-IP:
+    division: "Edge Security & OT Containment"
+    original_author_recorded: true
+    legal_owner: "Veklom Inc."
+    assignment_status: "PENDING_LEGAL_CLOSURE"
+    assignment_evidence_ref: null
+    third_party_deps_reviewed: false
+    patent_disclosure_status: "NOT_DECLARED"
+    public_release_authorization: "PENDING_REVIEW"
+  VGS-004-SEC:
+    secret_scan_status: "PASS"
+    history_secret_scan_status: "PENDING"
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: "PENDING"
+    security_policy_file: "SECURITY.md"
+    security_contact: "security@veklom.com"
+    rotation_status: "NOT_REQUIRED"
+  VGS-004-EVD:
+    verification_taxonomy_version: "1.0.0"
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    open_gates:
+      - "Physical OT/ICS hardware interlocks (classical software cryptography only)"
+      - "Pre-tracked .venv/ repository hygiene cleanup"
+      - "Formal legal counsel review of IP assignment and license"
+    ci_workflow_ref: ".github/workflows/vgs-004.yml"
+    hardware_claims: []
+    certification_claims: []
+  VGS-004-REL:
+    gate_version: "1.0.0"
+    release_decision: "CONDITIONAL_PASS"
+    release_channel: "PREVIEW"
+    signing_status: "UNSIGNED_OPEN_GATE"
+    rollback_plan_documented: false
+  VGS-004-CORP:
+    legal_entity: "Veklom Inc."
+    governing_statute: "Canada Business Corporations Act"
+    jurisdiction: "CA"
+    incorporation_status: "REPORTED"
+    counsel_review_status: "PENDING_COUNSEL_REVIEW"
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: "https://github.com/veklom-dev/v-chip-sentinel"
+    mirror_of: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: null
+    spec_version: null
+    path: null
+    sha256: null
+    generated_at: null
+    license_scan_complete: false
