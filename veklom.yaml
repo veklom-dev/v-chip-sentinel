@@ -275,7 +275,7 @@ security:
   threat_model: null
   vulnerability_reporting:
     method: "PRIVATE_DISCLOSURE"
-    contact_url: "https://veklom.com"
+    contact_url: "mailto:security@veklom.com"
   controls:
     authentication_documented: true
     authorization_documented: true
@@ -321,8 +321,8 @@ intellectual_property:
 
 licensing:
   license_status: "PENDING_REVIEW"
-  license_identifier: null
-  license_file: null
+  license_identifier: "LicenseRef-VEKLOM-Proprietary-Eval"
+  license_file: "LICENSE"
   open_source: false
   commercial_license_available: true
   commercial_contact_url: "https://veklom.com"
@@ -342,10 +342,10 @@ commercial:
     application_url: "https://veklom.com"
   partnerships:
     inquiries_accepted: true
-    contact_url: "https://veklom.com"
+    contact_url: "mailto:security@veklom.com"
   procurement:
     documentation_available: false
-    contact_url: "https://veklom.com"
+    contact_url: "mailto:security@veklom.com"
   machine_to_machine:
     discovery_enabled: true
     transactions_enabled: false
@@ -427,7 +427,7 @@ support:
   public_contact_url: "https://veklom.com"
 
 contributions:
-  policy: null
+  policy: "CONTRIBUTING.md"
   accepting_contributions: false
   contributor_ip_terms_reviewed: false
 

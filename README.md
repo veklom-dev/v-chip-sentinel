@@ -42,6 +42,15 @@ Corporate identity verification:
 
 Corporate identity does not establish ownership of every asset contained in this repository.
 
+## Verification Status & Open Gates
+
+| Surface | Status | Scope |
+|---|---|---|
+| TypeScript check, Vite build & Python backend tests | `VERIFIED_LOCAL` | Reproducible via `npm run lint`, `npm run build`, `python -m pytest backend/tests/test_backend.py` |
+| Hosted CI workflows | `CI_CONFIGURED` | `.github/workflows/vgs004.yml` and `.github/workflows/vgs-004.yml` |
+| Physical OT/ICS hardware interlocks | `OPEN_HARDWARE_GATE` | Classical software cryptography only; certified hardware relays remain external |
+| Legal IP & commercial license review | `OPEN_LEGAL_GATE` | `approved_for_publication: false` in `veklom.yaml` pending counsel sign-off |
+
 ---
 
 # 02. Executive Overview
