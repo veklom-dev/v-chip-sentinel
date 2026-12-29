@@ -15,8 +15,15 @@ import { PolicyAndTriageView } from './components/PolicyAndTriageView';
 import { AuditVaultView } from './components/AuditVaultView';
 import { LicenseModal } from './components/LicenseModal';
 import { useI18n } from './i18n/I18nContext';
+import { SentinelEcosystemLanding } from './components/SentinelEcosystemLanding';
 
-export default function App() {
+function isLocalRuntimeOrigin(): boolean {
+  if (typeof window === 'undefined') return false;
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || h === '::1';
+}
+
+function SentinelConsole({ onBackToEcosystem }: { onBackToEcosystem?: () => void }) {
   const { locale, t } = useI18n();
   const clientRef = useRef<SentinelApiClient | null>(null);
   if (!clientRef.current) {
@@ -68,10 +75,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!isLocalRuntimeOrigin()) return;
     void bootstrapConnection();
   }, [bootstrapConnection]);
 
   useEffect(() => {
+    if (!isLocalRuntimeOrigin()) return;
     const client = clientRef.current!;
     const ws = client.connectWebSocket(
       (msg) => {
@@ -295,6 +304,20 @@ export default function App() {
       )}
 
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+        {onBackToEcosystem && (
+          <div className="flex items-center justify-between bg-[#111620] border border-[#1E2736] rounded-md px-4 py-2">
+            <span className="text-xs font-mono text-slate-400">
+              V-Chip Sentinel Console {isLocalRuntimeOrigin() ? '(Local FastAPI Mode)' : '(Static Cloud Preview)'}
+            </span>
+            <button
+              type="button"
+              onClick={onBackToEcosystem}
+              className="px-3 py-1 rounded border border-cyan-500/40 text-cyan-300 text-xs font-mono hover:border-cyan-300 cursor-pointer"
+            >
+              ← Ecosystem Landing
+            </button>
+          </div>
+        )}
         {connectionError && (
           <div
             role="alert"
@@ -549,4 +572,12 @@ export default function App() {
       </main>
     </div>
   );
+}
+
+export default function App() {
+  const [showConsole, setShowConsole] = useState(false);
+  if (showConsole) {
+    return <SentinelConsole onBackToEcosystem={() => setShowConsole(false)} />;
+  }
+  return <SentinelEcosystemLanding onOpenConsole={() => setShowConsole(true)} />;
 }
